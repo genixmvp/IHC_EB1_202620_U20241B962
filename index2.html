@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mercado en línea - Explorar y Pedidos</title>
+  <link rel="stylesheet" href="styles2.css">
+</head>
+<body>
+
+  <!-- Barra Superior con Buscador -->
+  <header class="topbar">
+    <div class="brand">
+      <svg class="brand-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <path d="M16 10a4 4 0 0 1-8 0"></path>
+      </svg>
+      <h1 class="brand-name">Mercado en línea</h1>
+      <a href="index.html" class="nav-switch-link">← Panel de Hoy</a>
+    </div>
+
+    <!-- Barra de búsqueda -->
+    <form class="search-bar" id="search-form" role="search">
+      <input 
+        type="search" 
+        id="search-input" 
+        class="search-input" 
+        value="palta" 
+        placeholder="Buscar productos o puestos..." 
+        aria-label="Buscar productos"
+      >
+      <button type="submit" class="search-btn" title="Buscar">🔍</button>
+    </form>
+
+    <div class="datetime">
+      <span class="time">20:40</span>
+      <span class="date">12 de diciembre de 2026</span>
+    </div>
+  </header>
+
+  <!-- Contenedor Principal (Sidebar + Contenido) -->
+  <div class="app-layout">
+    
+    <!-- Sidebar: Pedidos Frecuentes -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2>Pedidos frecuentes</h2>
+      </div>
+      
+      <div class="frequent-box">
+        <span class="frequent-title">Canasta semanal #04</span>
+        <ul class="frequent-list">
+          <li class="frequent-item">
+            <span>Palta Hass (1 kg)</span>
+            <strong>S/ 8.50</strong>
+          </li>
+          <li class="frequent-item">
+            <span>Tomate italiano (1 kg)</span>
+            <strong>S/ 4.20</strong>
+          </li>
+          <li class="frequent-item">
+            <span>Limón sutil (500 g)</span>
+            <strong>S/ 3.00</strong>
+          </li>
+          <li class="frequent-item">
+            <span>Pan chapla (6 unid.)</span>
+            <strong>S/ 4.50</strong>
+          </li>
+        </ul>
+
+        <div class="frequent-total">
+          <span>Total estimado:</span>
+          <strong>S/ 20.20</strong>
+        </div>
+
+        <button type="button" class="reorder-btn" id="reorder-btn">
+          ↻ Pide de nuevo
+        </button>
+      </div>
+    </aside>
+
+    <!-- Área Principal -->
+    <main class="main-content">
+      
+      <!-- Resultados de Búsqueda: Palta -->
+      <section class="results-section">
+        <div class="section-header">
+          <h2 class="section-title">Resultados para "<span id="search-term-label">palta</span>"</h2>
+          <span class="results-count" id="results-count">3 productos encontrados</span>
+        </div>
+
+        <div class="products-grid" id="products-grid">
+          <article class="product-card" data-name="palta hass madura puesto x">
+            <div class="product-tag">Puesto X</div>
+            <h3 class="product-name">Palta Hass Madura (1 kg)</h3>
+            <p class="product-desc">Lista para consumir hoy, calibre seleccionado.</p>
+            <div class="product-footer">
+              <strong class="product-price">S/ 8.50</strong>
+              <button type="button" class="add-cart-btn">+ Agregar</button>
+            </div>
+          </article>
+
+          <article class="product-card" data-name="palta fuerte verde puesto y">
+            <div class="product-tag">Puesto Y</div>
+            <h3 class="product-name">Palta Fuerte (1 kg)</h3>
+            <p class="product-desc">Pulpa cremosa sin fibra, cosecha fresca.</p>
+            <div class="product-footer">
+              <strong class="product-price">S/ 7.80</strong>
+              <button type="button" class="add-cart-btn">+ Agregar</button>
+            </div>
+          </article>
+
+          <article class="product-card" data-name="malla palta hass mini puesto x">
+            <div class="product-tag">Puesto X</div>
+            <h3 class="product-name">Malla Palta Hass Mini (1.5 kg)</h3>
+            <p class="product-desc">Ideal para ensaladas y desayunos de la semana.</p>
+            <div class="product-footer">
+              <strong class="product-price">S/ 11.00</strong>
+              <button type="button" class="add-cart-btn">+ Agregar</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Sección Inferior: Pedidos Programados o en Camino -->
+      <section class="tracking-section">
+        <h2 class="section-title">Pedidos programados y en camino </h2>
+
+        <div class="orders-container">
+          <table class="orders-table">
+            <thead>
+              <tr>
+                <th>Pedido:</th>
+                <th>Puesto:</th>
+                <th>Estado:</th>
+                <th>Entrega estimada:</th>
+                <th>Monto:</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>#PED-2089</td>
+                <td>Puesto X</td>
+                <td><span class="status-badge in-transit">🛵 En camino</span></td>
+                <td>Hoy, 20:55</td>
+                <td>S/ 24.50</td>
+              </tr>
+              <tr>
+                <td>#PED-2092</td>
+                <td>Puesto Y</td>
+                <td><span class="status-badge scheduled">🗓️ Programado</span></td>
+                <td>Mañana, 09:00</td>
+                <td>S/ 36.00</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <!-- Botón para restaurar el chat si el usuario lo cierra -->
+  <button type="button" class="reopen-chat-btn hidden" id="reopen-chat-btn">
+    💬 Abrir Mensajes (2)
+  </button>
+
+  <!-- Pestaña flotante de Mensajes con Puestos (estilo Facebook Web) -->
+  <section class="chat-dock" id="chat-dock" aria-label="Mensajes con puestos">
+    <div class="chat-header" id="chat-header">
+      <div class="chat-header-left">
+        <span>Mensajes</span>
+        <span class="chat-badge">2</span>
+      </div>
+      <div class="chat-controls">
+        <button type="button" class="chat-icon-btn" id="toggle-chat-btn" title="Minimizar / Expandir">▾</button>
+        <button type="button" class="chat-icon-btn" id="close-chat-btn" title="Cerrar ventana">✕</button>
+      </div>
+    </div>
+
+    <ul class="chat-list" id="chat-list">
+      <li class="chat-item">
+        <div class="chat-avatar">PX</div>
+        <div class="chat-info">
+          <span class="chat-name">Puesto X</span>
+          <button type="button" class="audio-btn" data-duration="0:14">
+            ▶ 🎤 Audio (0:14)
+          </button>
+        </div>
+      </li>
+
+      <li class="chat-item">
+        <div class="chat-avatar">PY</div>
+        <div class="chat-info">
+          <span class="chat-name">Puesto Y</span>
+          <span class="chat-preview" id="puesto-y-status">Separando tu palta fuerte</span>
+        </div>
+        <button type="button" class="call-btn" id="call-puesto-btn" title="Llamar a Puesto Y">
+          📞 Llamar
+        </button>
+      </li>
+    </ul>
+  </section>
+
+  <script src="script2.js"></script>
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mercado en línea - Panel de Control</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Barra Superior -->
+  <header class="topbar">
+    <div class="brand">
+      <svg class="brand-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <path d="M16 10a4 4 0 0 1-8 0"></path>
+      </svg>
+      <h1 class="brand-name">Mercado en línea</h1>
+      <a href="index2.html" class="nav-switch-link">Ir a Comprar →</a>
+    </div>
+
+    <div class="datetime">
+      <span class="time" id="live-time">20:40</span>
+      <span class="date" id="live-date">12 de diciembre de 2026</span>
+    </div>
+  </header>
+
+  <!-- Contenedor Principal (Sidebar + Dashboard) -->
+  <div class="app-layout">
+    
+    <!-- Sidebar de Stock -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2>Stock</h2>
+      </div>
+      
+      <div class="stock-alert-box">
+        <span class="alert-title">Alerta:</span>
+        <ul class="stock-list">
+          <li class="stock-item critical">
+            <span class="item-name">X item:</span>
+            <span class="item-qty">0 unidades</span>
+          </li>
+          <li class="stock-item warning">
+            <span class="item-name">Y item:</span>
+            <span class="item-qty">1 unidad</span>
+          </li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Área Principal -->
+    <main class="main-content">
+      <section class="dashboard-section">
+        <h2 class="section-title">Resumen de pedidos de hoy</h2>
+
+        <!-- 3 Tarjetas de Resumen en Soles Peruanos -->
+        <div class="kpi-grid">
+          <article class="kpi-card">
+            <span class="kpi-label">Ingresos totales</span>
+            <strong class="kpi-value">S/ 4,850.00</strong>
+          </article>
+
+          <article class="kpi-card">
+            <span class="kpi-label">Ganancia neta</span>
+            <strong class="kpi-value">S/ 3,120.00</strong>
+          </article>
+
+          <article class="kpi-card">
+            <span class="kpi-label">Impuestos</span>
+            <strong class="kpi-value">S/ 873.00</strong>
+          </article>
+        </div>
+
+        <!-- Tabla de Pedidos (sin líneas verticales) -->
+        <div class="orders-container">
+          <table class="orders-table">
+            <thead>
+              <tr>
+                <th>Id:</th>
+                <th>Monto:</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>#PED-1042</td>
+                <td>S/ 320.00</td>
+              </tr>
+              <tr>
+                <td>#PED-1043</td>
+                <td>S/ 1,150.00</td>
+              </tr>
+              <tr>
+                <td>#PED-1044</td>
+                <td>S/ 480.00</td>
+              </tr>
+              <tr>
+                <td>#PED-1045</td>
+                <td>S/ 890.00</td>
+              </tr>
+              <tr>
+                <td>#PED-1046</td>
+                <td>S/ 2,010.00</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+  </div>
+
+  <!-- Botón para restaurar el chat si el usuario lo cierra -->
+  <button type="button" class="reopen-chat-btn hidden" id="reopen-chat-btn">
+    💬 Abrir Mensajes (5)
+  </button>
+
+  <!-- Pestaña flotante de Mensajes (estilo Facebook Web) -->
+  <section class="chat-dock" id="chat-dock" aria-label="Mensajes de clientes">
+    <div class="chat-header" id="chat-header">
+      <div class="chat-header-left">
+        <span>Mensajes</span>
+        <span class="chat-badge">5</span>
+      </div>
+      <div class="chat-controls">
+        <button type="button" class="chat-icon-btn" id="toggle-chat-btn" title="Minimizar / Expandir">▾</button>
+        <button type="button" class="chat-icon-btn" id="close-chat-btn" title="Cerrar ventana">✕</button>
+      </div>
+    </div>
+
+    <ul class="chat-list" id="chat-list">
+      <li class="chat-item">
+        <div class="chat-avatar">M</div>
+        <div class="chat-info">
+          <span class="chat-name">Mariana</span>
+          <button type="button" class="audio-btn" data-duration="0:18">
+            ▶ 🎤 Audio (0:18)
+          </button>
+        </div>
+      </li>
+
+      <li class="chat-item">
+        <div class="chat-avatar">M</div>
+        <div class="chat-info">
+          <span class="chat-name">Mario</span>
+          <button type="button" class="audio-btn" data-duration="0:42">
+            ▶ 🎤 Audio (0:42)
+          </button>
+        </div>
+      </li>
+
+      <li class="chat-item">
+        <div class="chat-avatar">P</div>
+        <div class="chat-info">
+          <span class="chat-name">Pepe</span>
+          <span class="chat-preview" id="pepe-status">Consulta sobre envío</span>
+        </div>
+        <button type="button" class="call-btn" id="call-pepe-btn" title="Llamar a Pepe">
+          📞 Llamar
+        </button>
+      </li>
+
+      <li class="chat-item">
+        <div class="chat-avatar">J</div>
+        <div class="chat-info">
+          <span class="chat-name">Juan</span>
+          <span class="chat-preview">Gracias por confirmar el pedido</span>
+        </div>
+      </li>
+
+      <li class="chat-item">
+        <div class="chat-avatar">V</div>
+        <div class="chat-info">
+          <span class="chat-name">Versel</span>
+          <span class="chat-preview">¿Tienen stock disponible?</span>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
